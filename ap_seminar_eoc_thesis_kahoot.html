@@ -1,0 +1,251 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Nunito+Sans:wght@400;600&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+#kr{font-family:'Nunito Sans',sans-serif;padding:1rem}
+.khead{background:#2D0A6E;border-radius:12px;padding:.9rem 1.25rem;display:flex;align-items:center;justify-content:space-between;margin-bottom:.9rem}
+.klogo{font-family:'Nunito',sans-serif;font-weight:900;font-size:20px;color:white}
+.klogo span{color:#46D9B0}
+.kmeta{display:flex;gap:.75rem;align-items:center}
+.kbadge{background:rgba(255,255,255,.18);color:white;padding:3px 11px;border-radius:20px;font-size:13px;font-weight:600}
+.ktbar{height:5px;background:rgba(255,255,255,.2);border-radius:3px;margin-top:7px;overflow:hidden}
+.ktfill{height:100%;background:#46D9B0;border-radius:3px;transition:width 1s linear}
+.kqbox{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:12px;padding:1.1rem 1.4rem;margin-bottom:.9rem;min-height:78px;display:flex;align-items:center;justify-content:center}
+.kqtxt{font-family:'Nunito',sans-serif;font-size:16px;font-weight:700;color:var(--color-text-primary);line-height:1.5;text-align:center}
+.kans{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:.9rem}
+.ka{border:none;border-radius:10px;padding:13px 14px;font-family:'Nunito',sans-serif;font-weight:700;font-size:13px;color:white;cursor:pointer;text-align:left;display:flex;align-items:flex-start;gap:9px;line-height:1.4;min-height:60px;transition:transform .1s,filter .15s}
+.ka:hover:not(:disabled){filter:brightness(1.1);transform:scale(1.02)}
+.ka:disabled{cursor:default}
+.ka.correct{outline:3px solid #fff}
+.ka.wrong{filter:brightness(.5)}
+.kico{width:22px;height:22px;flex-shrink:0;border-radius:50%;background:rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-size:11px;margin-top:1px}
+.bred{background:#E21B3C}.bblue{background:#1368CE}.byel{background:#D89E00}.bgrn{background:#26890C}
+.kfb{border-radius:10px;padding:11px 15px;margin-bottom:.85rem;display:none}
+.kfb.correct{background:#D4EDDA;border:1px solid #C3E6CB;color:#155724}
+.kfb.wrong{background:#F8D7DA;border:1px solid #F5C6CB;color:#721C24}
+.kfb strong{font-family:'Nunito',sans-serif;font-size:14px}
+.kfb p{font-size:12.5px;margin-top:3px;line-height:1.5}
+.kbot{display:flex;align-items:center;justify-content:space-between}
+.kprog{font-size:13px;color:var(--color-text-secondary)}
+.knext{background:#2D0A6E;color:white;border:none;border-radius:8px;padding:9px 22px;font-family:'Nunito',sans-serif;font-weight:700;font-size:13px;cursor:pointer;display:none}
+.knext:hover{background:#3d0f99}
+#kss{text-align:center;padding:2rem .5rem;display:none}
+#kss h2{font-family:'Nunito',sans-serif;font-weight:900;font-size:24px;color:var(--color-text-primary);margin-bottom:.3rem}
+.bigscore{font-family:'Nunito',sans-serif;font-weight:900;font-size:60px;color:#2D0A6E;line-height:1;margin:.75rem 0}
+.scorelbl{font-size:15px;color:var(--color-text-secondary);margin-bottom:1.25rem}
+.stier{border-radius:10px;padding:12px 18px;margin:.4rem 0;text-align:left}
+.tgold{background:#FFF3CD;border:1px solid #FFEAA7}.tsilv{background:#E8F4F8;border:1px solid #BEE3F8}.tbronz{background:#FFF0E6;border:1px solid #FED7AA}
+.tlbl{font-family:'Nunito',sans-serif;font-weight:800;font-size:13px}
+.tgold .tlbl{color:#92400E}.tsilv .tlbl{color:#1E40AF}.tbronz .tlbl{color:#C05621}
+.tdsc{font-size:12.5px;margin-top:3px}.tgold .tdsc{color:#78350F}.tsilv .tdsc{color:#1E3A5F}.tbronz .tdsc{color:#9A3412}
+.krbtn{background:#2D0A6E;color:white;border:none;border-radius:8px;padding:11px 30px;font-family:'Nunito',sans-serif;font-weight:700;font-size:14px;cursor:pointer;margin-top:1.25rem}
+.krbtn:hover{background:#3d0f99}
+#kstart{text-align:center;padding:1.5rem .5rem}
+#kstart h2{font-family:'Nunito',sans-serif;font-weight:900;font-size:22px;color:var(--color-text-primary);margin-bottom:.4rem}
+#kstart p{font-size:13.5px;color:var(--color-text-secondary);margin-bottom:1.25rem;line-height:1.6}
+.kpills{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-bottom:1.25rem}
+.kpill{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:20px;padding:4px 13px;font-size:12px;color:var(--color-text-secondary)}
+.ksbtn{background:#46D9B0;color:#0a3d2a;border:none;border-radius:8px;padding:13px 38px;font-family:'Nunito',sans-serif;font-weight:900;font-size:17px;cursor:pointer}
+.ksbtn:hover{background:#38c49f}
+</style>
+
+<div id="kr">
+<div class="khead">
+  <div class="klogo">AP<span>Thesis!</span></div>
+  <div class="kmeta">
+    <div class="kbadge" id="kqnum">Q 0/10</div>
+    <div class="kbadge" id="kscore">Score: 0</div>
+  </div>
+</div>
+<div class="ktbar"><div class="ktfill" id="ktf" style="width:100%"></div></div>
+
+<div id="kstart">
+  <h2>AP Seminar EOC Part B — Thesis Challenge</h2>
+  <p>10 questions testing your ability to identify, evaluate, and revise thesis statements for the AP Seminar End-of-Course Exam Part B.</p>
+  <div class="kpills">
+    <div class="kpill">Defensible claims</div>
+    <div class="kpill">Line of reasoning</div>
+    <div class="kpill">Thesis revision</div>
+    <div class="kpill">Rubric criteria</div>
+    <div class="kpill">Successful examples</div>
+  </div>
+  <button class="ksbtn" onclick="startGame()">Start Quiz</button>
+</div>
+
+<div id="kgame" style="display:none">
+  <div class="kqbox"><div class="kqtxt" id="kqt"></div></div>
+  <div class="kans" id="kans"></div>
+  <div class="kfb" id="kfb"><strong id="kfbtitle"></strong><p id="kfbdesc"></p></div>
+  <div class="kbot">
+    <div class="kprog" id="kprog"></div>
+    <button class="knext" id="knext" onclick="nextQ()">Next question →</button>
+  </div>
+</div>
+
+<div id="kss">
+  <div style="font-size:32px">🎓</div>
+  <h2 id="kstitle">Quiz Complete!</h2>
+  <div class="bigscore" id="kbscore">0/10</div>
+  <div class="scorelbl" id="kslbl"></div>
+  <div id="ktiers"></div>
+  <button class="krbtn" onclick="restartGame()">Play Again</button>
+</div>
+</div>
+
+<script>
+var questions=[
+{q:"What makes a thesis statement 'defensible' in AP Seminar?",
+ opts:["It presents a widely accepted historical fact","It makes a claim that can be argued and supported with evidence","It summarizes all of the provided sources equally","It poses a rhetorical question for the reader"],
+ ans:1,
+ exp:"A defensible thesis is arguable — reasonable people could disagree with it. It stakes a specific position that evidence can support, rather than stating an undeniable fact or observation."},
+{q:"Which is the strongest thesis for a prompt about technology and human connection?",
+ opts:["Technology has changed how people communicate today.","Social media is both good and bad for relationships.","While digital platforms expand access to community, their algorithmic design systematically prioritizes engagement over authentic human connection.","People should use technology more responsibly in their daily lives."],
+ ans:2,
+ exp:"Option C is specific, arguable, and establishes a line of reasoning (algorithmic design → prioritizing engagement → undermining authenticity). The others are vague, wishy-washy, or factual observations."},
+{q:"A 'line of reasoning' in an AP Seminar EOC Part B thesis refers to:",
+ opts:["A numbered list of every source you plan to cite","The logical sequence connecting your claim to your evidence and reasoning","A counterargument you acknowledge in your introduction","A definition of all key terms in the prompt"],
+ ans:1,
+ exp:"A line of reasoning shows HOW you'll prove your claim — the causal or logical chain linking your thesis to your body paragraphs. It's the argument's skeleton, not a source list."},
+{q:"Which revision MOST improves this weak thesis: 'Climate change is a serious problem.'",
+ opts:["'Climate change is the most serious problem in all of history.'","'Although emissions policies exist, carbon offset markets allow corporations to avoid structural change, perpetuating the crisis they profit from.'","'Climate change is serious because it affects many different people worldwide.'","'In this essay, I will argue that climate change is a serious problem that must be addressed.'"],
+ ans:1,
+ exp:"Option B is specific, arguable, and previews a clear line of reasoning (policies → loopholes → structural stagnation). Option A is still vague. Option C just restates the original. Option D is an announcement, not an argument."},
+{q:"TRUE or FALSE: A successful AP Seminar EOC Part B thesis must list every source you plan to cite.",
+ opts:["True — the rubric requires naming all sources in your thesis","True — previewing sources proves you read them carefully","False — the thesis establishes your claim and reasoning, not a bibliography","False — sources are never connected to the thesis at all"],
+ ans:2,
+ exp:"False! The thesis earns its point by being a defensible, situated claim — not by naming sources. Evidence citations belong in body paragraphs with commentary, not in the thesis itself."},
+{q:"Which phrase is a RED FLAG that typically WEAKENS an AP Seminar thesis?",
+ opts:["'Although critics contend...'","'In this essay, I will prove that...'","'The structural tension between X and Y reveals...'","'This systemic failure demands a reconceptualization of...'"],
+ ans:1,
+ exp:"'In this essay, I will prove...' is an announcement, not an argument. It tells the reader what you'll do instead of actually doing it. Strong theses make the claim directly without narrating the essay."},
+{q:"What is the key difference between a TOPIC and a THESIS?",
+ opts:["A topic is shorter; a thesis must always be at least two sentences","A topic is a subject area; a thesis is a specific, arguable claim about that subject","A thesis is assigned by the prompt; a topic is what the writer invents","There is no meaningful difference between the two terms"],
+ ans:1,
+ exp:"A topic is what you're writing about (e.g., 'mass incarceration'). A thesis is your specific stance on it (e.g., 'Mass incarceration functions as an economic system, not a public safety mechanism'). The thesis transforms a topic into an argument."},
+{q:"Which AP Seminar EOC Part B thesis BEST demonstrates nuance and complexity?",
+ opts:["'Social inequality is unjust and must be urgently addressed by policymakers.'","'Poverty is a major issue affecting millions of people across the globe.'","'While economic growth metrics signal national prosperity, GDP measurements render invisible the communities most burdened by that very growth.'","'The government should do more to help people living in poverty today.'"],
+ ans:2,
+ exp:"Option C earns complexity by holding two ideas in tension: GDP signals prosperity AND conceals inequality. This paradox is the argument. The other options are either vague, factual, or prescriptive without analytical grounding."},
+{q:"According to AP Seminar scoring criteria, a thesis earns its point by:",
+ opts:["Being at least three sentences long with a clear introduction","Including a personal anecdote that connects to the prompt","Making a claim that responds to the prompt and is situated in a larger argument","Citing at least three academic sources within the thesis statement itself"],
+ ans:2,
+ exp:"The College Board rubric awards the thesis point when the student makes a defensible claim that is responsive to the prompt and positioned within an argument — not for length, personal experience, or embedded citations."},
+{q:"Identify the BEST revision of: 'Many scholars believe social media harms mental health, and this essay will explore different perspectives.'",
+ opts:["'Social media is harmful to the mental health of young people.'","'Despite documented harms, the most damaging effects of social media stem not from screen time but from comparison architecture embedded in platform design itself.'","'This essay will prove that social media is harmful based on multiple scholarly sources.'","'Social media affects mental health in ways that researchers are still studying and debating.'"],
+ ans:1,
+ exp:"Option B is the winner: it's specific, arguable, introduces a surprising distinction (screen time vs. design), and previews a clear line of reasoning. It doesn't announce — it argues."}
+];
+
+var cur=0,score=0,answered=false,timer=null,timeLeft=20;
+
+function startGame(){
+  document.getElementById('kstart').style.display='none';
+  document.getElementById('kgame').style.display='block';
+  cur=0;score=0;
+  renderQ();
+}
+
+function renderQ(){
+  answered=false;
+  document.getElementById('kfb').style.display='none';
+  document.getElementById('knext').style.display='none';
+  var q=questions[cur];
+  document.getElementById('kqt').textContent=q.q;
+  document.getElementById('kqnum').textContent='Q '+(cur+1)+'/10';
+  document.getElementById('kprog').textContent='Question '+(cur+1)+' of 10';
+  var colors=['bred','bblue','byel','bgrn'];
+  var shapes=['▲','●','■','♦'];
+  var ac=document.getElementById('kans');
+  ac.innerHTML='';
+  q.opts.forEach(function(o,i){
+    var b=document.createElement('button');
+    b.className='ka '+colors[i];
+    b.innerHTML='<div class="kico">'+shapes[i]+'</div><span>'+o+'</span>';
+    b.onclick=function(){selectAns(i,b)};
+    ac.appendChild(b);
+  });
+  timeLeft=20;
+  updateTimer();
+  clearInterval(timer);
+  timer=setInterval(function(){
+    timeLeft--;
+    updateTimer();
+    if(timeLeft<=0){clearInterval(timer);if(!answered)autoFail();}
+  },1000);
+}
+
+function updateTimer(){
+  var pct=(timeLeft/20)*100;
+  document.getElementById('ktf').style.width=pct+'%';
+  document.getElementById('ktf').style.background=timeLeft>10?'#46D9B0':timeLeft>5?'#F5A623':'#E21B3C';
+}
+
+function selectAns(idx,btn){
+  if(answered)return;
+  answered=true;
+  clearInterval(timer);
+  var q=questions[cur];
+  var btns=document.querySelectorAll('.ka');
+  btns.forEach(function(b,i){
+    b.disabled=true;
+    if(i===q.ans)b.classList.add('correct');
+    else if(i===idx&&idx!==q.ans)b.classList.add('wrong');
+  });
+  var fb=document.getElementById('kfb');
+  var isCorrect=(idx===q.ans);
+  if(isCorrect)score++;
+  document.getElementById('kscore').textContent='Score: '+score;
+  fb.className='kfb '+(isCorrect?'correct':'wrong');
+  document.getElementById('kfbtitle').textContent=isCorrect?'Correct! +1 point':'Not quite...';
+  document.getElementById('kfbdesc').textContent=q.exp;
+  fb.style.display='block';
+  document.getElementById('knext').style.display='block';
+}
+
+function autoFail(){
+  answered=true;
+  var q=questions[cur];
+  var btns=document.querySelectorAll('.ka');
+  btns.forEach(function(b,i){b.disabled=true;if(i===q.ans)b.classList.add('correct');});
+  var fb=document.getElementById('kfb');
+  fb.className='kfb wrong';
+  document.getElementById('kfbtitle').textContent='Time\'s up!';
+  document.getElementById('kfbdesc').textContent=q.exp;
+  fb.style.display='block';
+  document.getElementById('knext').style.display='block';
+}
+
+function nextQ(){
+  cur++;
+  if(cur>=questions.length){showScore();return;}
+  renderQ();
+}
+
+function showScore(){
+  document.getElementById('kgame').style.display='none';
+  var ss=document.getElementById('kss');
+  ss.style.display='block';
+  document.getElementById('kbscore').textContent=score+'/10';
+  var pct=score*10;
+  var title,lbl;
+  if(score>=9){title='Thesis Master!';lbl='Outstanding performance — you\'re ready to crush EOC Part B.';}
+  else if(score>=7){title='Strong Arguer!';lbl='Solid grasp of thesis construction. Review the questions you missed.';}
+  else if(score>=5){title='Getting There!';lbl='You know the basics — keep practicing defensible claim-making.';}
+  else{title='Keep Practicing!';lbl='Revisit the AP Seminar rubric and try again. Every attempt builds skill.';}
+  document.getElementById('kstitle').textContent=title;
+  document.getElementById('kslbl').textContent=lbl;
+  document.getElementById('ktiers').innerHTML=
+    '<div class="stier tgold"><div class="tlbl">9–10: Thesis Master — Exam Ready</div><div class="tdsc">Defensible claims, line of reasoning, and rubric alignment locked in.</div></div>'+
+    '<div class="stier tsilv"><div class="tlbl">7–8: Strong Arguer — Almost There</div><div class="tdsc">Solid instincts; review nuance, complexity, and announcement pitfalls.</div></div>'+
+    '<div class="stier tbronz"><div class="tlbl">5–6: Keep Practicing — Foundation Building</div><div class="tdsc">Focus on distinguishing topics from theses and avoiding announcements.</div></div>';
+}
+
+function restartGame(){
+  document.getElementById('kss').style.display='none';
+  document.getElementById('kstart').style.display='block';
+  cur=0;score=0;
+  document.getElementById('kscore').textContent='Score: 0';
+  document.getElementById('kqnum').textContent='Q 0/10';
+  document.getElementById('ktf').style.width='100%';
+}
+</script>
